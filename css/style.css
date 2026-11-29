@@ -47,17 +47,17 @@
 @layer tokens {
   :root {
     /* Палитра (согласуйте --color-accent с оттенком вашего портрета, контраст >= 4.5:1) */
-    --color-bg: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-alt: #f1f5f9;
-    --color-text: #0f172a;
-    --color-text-muted: #475569;
-    --color-border: #cbd5e1;
+    --color-bg: #F7F5FA;
+    --color-surface: #FFF;
+    --color-surface-alt: #F1EEF7;
+    --color-text: #211B2B;
+    --color-text-muted: #625B6D;
+    --color-border: #D8D2E2;
 
-    --color-accent: #1d4ed8;
-    --color-accent-hover: #1e40af;
-    --color-accent-soft: #dbeafe;
-    --color-accent-contrast: #ffffff;
+    --color-accent: #513C89;
+    --color-accent-hover: #402D70;
+    --color-accent-soft: #E9E2F6;
+    --color-accent-contrast: #FFF;
 
     /* Типографика (системный стек без внешних зависимостей) */
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -192,6 +192,7 @@
   .site-nav__list {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
   }
 
@@ -341,6 +342,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: var(--space-4);
+    align-items: start;
   }
 
   /* Контейнер-обёртка для Container Queries */
@@ -357,19 +359,18 @@
 
   /* Карточка проекта с нативной вложенностью CSS Nesting */
   .project-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: var(--space-2);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-card);
 
-    &[data-featured="true"] {
+    /*&[data-featured="true"] {
       border-width: 2px;
       border-color: var(--color-accent);
-    }
+    }*/
 
     & .project-card__media img {
       width: 100%;
@@ -389,6 +390,12 @@
       font-size: 1.25rem;
       line-height: 1.3;
     }
+
+    &:hover,
+    &:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
 
     & .project-card__desc {
       color: var(--color-text-muted);
@@ -410,8 +417,13 @@
     }
   }
 
+  .project-slot:has([data-featured="true"]) .project-card {
+    border-width: 2px;
+    border-color: var(--color-accent);
+  }
+
   /* Адаптация компонента к ширине своего контейнера (@container) */
-  @container card-slot (min-width: 34rem) {
+  /*@container card-slot (min-width: 34rem) {
     .project-card {
       flex-direction: row;
       align-items: stretch;
@@ -425,7 +437,13 @@
         aspect-ratio: auto;
       }
     }
+  }*/
+  @container card-slot (min-width: 26rem) {
+  .project-card {
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
   }
+}
 
   .badge {
     align-self: flex-start;
