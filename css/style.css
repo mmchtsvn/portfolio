@@ -307,13 +307,26 @@
   .about__layout {
     display: grid;
     gap: var(--space-3);
+    container-type: inline-size;
+    container-name: about-me-text;
   }
 
   .about__text {
     display: grid;
     gap: var(--space-2);
-    max-width: /*68ch*/100ch;
+    /*max-width: 68ch 100ch;*/
   }
+
+  @container about-me-text (min-width: 26rem) {
+    .about__text {
+      display: flex;
+      flex-direction: row;
+    }
+    & :first-child {
+      font-weight: bolder;
+    }
+  }
+
 
   .stress-box {
     min-width: 0;
@@ -446,7 +459,7 @@
     grid-template-columns: 12rem 1fr;
     grid-template-rows: 1fr;
     align-items: stretch;
-  }
+
   & .project-card__media img {
       height: 100%;
       aspect-ratio: auto; 
@@ -551,6 +564,7 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     font-weight: 600;
+  }
   }
 }
 
