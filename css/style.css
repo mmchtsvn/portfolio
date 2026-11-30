@@ -321,9 +321,10 @@
     .about__text {
       display: flex;
       flex-direction: row;
-    }
-    & :first-child {
-      font-weight: bolder;
+
+      & :first-child {
+        font-weight: bolder;
+      }
     }
   }
 
@@ -464,6 +465,7 @@
       height: 100%;
       aspect-ratio: auto; 
     }
+    }
   }
 
   .badge {
@@ -564,7 +566,6 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     font-weight: 600;
-  }
   }
 }
 

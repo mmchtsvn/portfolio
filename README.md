@@ -60,6 +60,7 @@
 
 *(Вставьте изображение сюда через перетаскивание в редакторе GitHub или укажите относительный путь к файлу в вашей папке, например: <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c5743feb-62c9-40e4-a955-f53c171dde41" />
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/294462b9-ac4d-44ac-a4c5-ce61060a5a99" />
+)
 
 *
 
